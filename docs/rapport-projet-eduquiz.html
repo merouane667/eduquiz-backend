@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduQuiz - Rapport de Projet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #2d3748;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 40px;
+            background: #fff;
+            font-size: 11pt;
+        }
+        
+        /* Page de garde */
+        .cover-page {
+            text-align: center;
+            padding: 100px 0;
+            page-break-after: always;
+        }
+        .cover-page h1 {
+            font-size: 3em;
+            color: #1a365d;
+            margin-bottom: 20px;
+        }
+        .cover-page .subtitle {
+            font-size: 1.5em;
+            color: #4a5568;
+            margin-bottom: 60px;
+        }
+        .cover-page .info {
+            font-size: 1.1em;
+            color: #718096;
+            margin: 15px 0;
+        }
+        .cover-page .logo {
+            font-size: 5em;
+            margin-bottom: 30px;
+        }
+        
+        /* Titres */
+        h1 {
+            color: #1a365d;
+            font-size: 1.8em;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #3182ce;
+        }
+        h2 {
+            color: #2b6cb0;
+            font-size: 1.4em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        h3 {
+            color: #2d3748;
+            font-size: 1.15em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        /* Paragraphes et listes */
+        p {
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+        ul, ol {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+        li {
+            margin-bottom: 6px;
+        }
+        
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+        th, td {
+            border: 1px solid #e2e8f0;
+            padding: 10px 12px;
+            text-align: left;
+        }
+        th {
+            background: #3182ce;
+            color: white;
+            font-weight: 600;
+        }
+        tr:nth-child(even) {
+            background: #f7fafc;
+        }
+        
+        /* Code */
+        code {
+            background: #edf2f7;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9em;
+        }
+        .code-block {
+            background: #1a202c;
+            color: #e2e8f0;
+            padding: 15px 18px;
+            border-radius: 6px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.85em;
+            overflow-x: auto;
+            margin: 15px 0;
+            white-space: pre;
+        }
+        
+        /* Structure fichiers */
+        .file-structure {
+            background: #2d3748;
+            color: #a0aec0;
+            padding: 18px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 0.85em;
+            margin: 15px 0;
+        }
+        
+        /* Boîtes d'info */
+        .info-box {
+            background: #ebf8ff;
+            border-left: 4px solid #3182ce;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 6px 6px 0;
+        }
+        .warning-box {
+            background: #fffaf0;
+            border-left: 4px solid #ed8936;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 6px 6px 0;
+        }
+        
+        /* Tags */
+        .tag {
+            display: inline-block;
+            background: #3182ce;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            margin: 2px;
+        }
+        .tag.green { background: #38a169; }
+        .tag.purple { background: #805ad5; }
+        .tag.orange { background: #dd6b20; }
+        .tag.red { background: #e53e3e; }
+        
+        /* Table des matières */
+        .toc {
+            background: #f7fafc;
+            padding: 25px 30px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .toc h2 {
+            margin-top: 0;
+            border-bottom: 2px solid #3182ce;
+            padding-bottom: 10px;
+        }
+        .toc ol {
+            counter-reset: section;
+            list-style: none;
+            margin-left: 0;
+        }
+        .toc > ol > li {
+            counter-increment: section;
+            margin-bottom: 8px;
+        }
+        .toc > ol > li::before {
+            content: counter(section) ". ";
+            font-weight: bold;
+            color: #3182ce;
+        }
+        .toc a {
+            color: #2d3748;
+            text-decoration: none;
+        }
+        .toc a:hover {
+            color: #3182ce;
+        }
+        
+        /* Diagramme ASCII */
+        .diagram {
+            background: #1a202c;
+            color: #a0aec0;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.8em;
+            overflow-x: auto;
+            margin: 15px 0;
+            white-space: pre;
+        }
+        
+        /* Page breaks */
+        .page-break {
+            page-break-after: always;
+        }
+        
+        /* Footer */
+        .footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+            color: #718096;
+            font-size: 0.9em;
+        }
+        
+        @media print {
+            body { padding: 20px; }
+            .page-break { page-break-after: always; }
+            .cover-page { padding: 150px 0; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==================== PAGE DE GARDE ==================== -->
+<div class="cover-page">
+    <div class="logo">🎓</div>
+    <h1>EduQuiz</h1>
+    <p class="subtitle">Plateforme de Quiz Éducatifs</p>
+    <hr style="width: 200px; margin: 40px auto; border: 1px solid #cbd5e0;">
+    <p class="info"><strong>Rapport de Projet</strong></p>
+    <p class="info">Développement Web - Backend Spring Boot</p>
+    <p class="info" style="margin-top: 40px;">Décembre 2025</p>
+</div>
+
+<!-- ==================== TABLE DES MATIÈRES ==================== -->
+<div class="toc">
+    <h2>📑 Table des Matières</h2>
+    <ol>
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#objectifs">Objectifs du Projet</a></li>
+        <li><a href="#technologies">Technologies Utilisées</a></li>
+        <li><a href="#architecture">Architecture du Projet</a></li>
+        <li><a href="#modele">Modèle de Données</a></li>
+        <li><a href="#fonctionnalites">Fonctionnalités</a></li>
+        <li><a href="#securite">Sécurité</a></li>
+        <li><a href="#api">API REST</a></li>
+        <li><a href="#concepts">Concepts et Design Patterns</a></li>
+        <li><a href="#conclusion">Conclusion</a></li>
+    </ol>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ==================== 1. INTRODUCTION ==================== -->
+<h1 id="introduction">1. Introduction</h1>
+
+<p><strong>EduQuiz</strong> est une plateforme web de quiz éducatifs permettant aux utilisateurs de tester leurs connaissances dans différentes catégories et niveaux de difficulté.</p>
+
+<p>Ce rapport présente le développement du <strong>backend</strong> de l'application, réalisé avec le framework <strong>Spring Boot 3</strong>. Le backend expose une API REST sécurisée qui peut être consommée par n'importe quel frontend (web, mobile).</p>
+
+<h2>Contexte</h2>
+<p>Ce projet a été réalisé dans le cadre du cours de développement web. Il met en pratique les concepts fondamentaux vus en cours :</p>
+<ul>
+    <li>Injection de dépendances et Inversion of Control (IoC)</li>
+    <li>Design patterns (Singleton, Factory, Adapter, Proxy)</li>
+    <li>Persistance des données avec JPA/Hibernate</li>
+    <li>Architecture MVC et API REST</li>
+</ul>
+
+<div class="page-break"></div>
+
+<!-- ==================== 2. OBJECTIFS ==================== -->
+<h1 id="objectifs">2. Objectifs du Projet</h1>
+
+<h2>2.1 Objectifs Fonctionnels</h2>
+
+<table>
+    <tr>
+        <th>Acteur</th>
+        <th>Fonctionnalités</th>
+    </tr>
+    <tr>
+        <td><strong>Utilisateur</strong></td>
+        <td>
+            <ul style="margin: 0;">
+                <li>S'inscrire et se connecter</li>
+                <li>Parcourir les quiz par catégorie et difficulté</li>
+                <li>Passer des quiz et voir son score</li>
+                <li>Consulter son historique de scores</li>
+                <li>Ajouter des quiz en favoris (bookmarks)</li>
+                <li>Laisser des commentaires et des notes</li>
+            </ul>
+        </td>
+    </tr>
+    <tr>
+        <td><strong>Administrateur</strong></td>
+        <td>
+            <ul style="margin: 0;">
+                <li>Créer, modifier, supprimer des quiz</li>
+                <li>Gérer les questions de chaque quiz</li>
+                <li>Gérer les catégories</li>
+            </ul>
+        </td>
+    </tr>
+</table>
+
+<h2>2.2 Objectifs Techniques</h2>
+
+<ul>
+    <li><strong>API RESTful</strong> : Exposer une API claire et bien structurée</li>
+    <li><strong>Sécurité</strong> : Authentification JWT, contrôle d'accès par rôles</li>
+    <li><strong>Persistance</strong> : Base de données relationnelle MySQL avec JPA</li>
+    <li><strong>Architecture propre</strong> : Séparation en couches (Controller, Service, Repository, Model)</li>
+    <li><strong>Documentation</strong> : API documentée avec Swagger/OpenAPI</li>
+</ul>
+
+<div class="page-break"></div>
+
+<!-- ==================== 3. TECHNOLOGIES ==================== -->
+<h1 id="technologies">3. Technologies Utilisées</h1>
+
+<h2>3.1 Stack Technique</h2>
+
+<table>
+    <tr>
+        <th>Catégorie</th>
+        <th>Technologie</th>
+        <th>Version</th>
+        <th>Rôle</th>
+    </tr>
+    <tr>
+        <td>Langage</td>
+        <td>Java</td>
+        <td>17</td>
+        <td>Langage principal</td>
+    </tr>
+    <tr>
+        <td>Framework</td>
+        <td>Spring Boot</td>
+        <td>3.2.6</td>
+        <td>Framework applicatif</td>
+    </tr>
+    <tr>
+        <td>Persistance</td>
+        <td>Spring Data JPA</td>
+        <td>-</td>
+        <td>Accès aux données</td>
+    </tr>
+    <tr>
+        <td>ORM</td>
+        <td>Hibernate</td>
+        <td>-</td>
+        <td>Mapping objet-relationnel</td>
+    </tr>
+    <tr>
+        <td>Base de données</td>
+        <td>MySQL</td>
+        <td>8.x</td>
+        <td>Stockage des données</td>
+    </tr>
+    <tr>
+        <td>Sécurité</td>
+        <td>Spring Security</td>
+        <td>-</td>
+        <td>Authentification/Autorisation</td>
+    </tr>
+    <tr>
+        <td>Tokens</td>
+        <td>JWT (jjwt)</td>
+        <td>0.11.5</td>
+        <td>Tokens d'authentification</td>
+    </tr>
+    <tr>
+        <td>Documentation</td>
+        <td>SpringDoc OpenAPI</td>
+        <td>2.1.0</td>
+        <td>Documentation API (Swagger)</td>
+    </tr>
+    <tr>
+        <td>Build</td>
+        <td>Maven</td>
+        <td>-</td>
+        <td>Gestion des dépendances</td>
+    </tr>
+</table>
+
+<h2>3.2 Dépendances Maven</h2>
+
+<div class="code-block">&lt;dependencies&gt;
+    &lt;!-- Spring Boot Starters --&gt;
+    &lt;dependency&gt;spring-boot-starter-web&lt;/dependency&gt;
+    &lt;dependency&gt;spring-boot-starter-data-jpa&lt;/dependency&gt;
+    &lt;dependency&gt;spring-boot-starter-security&lt;/dependency&gt;
+    
+    &lt;!-- JWT --&gt;
+    &lt;dependency&gt;jjwt-api&lt;/dependency&gt;
+    &lt;dependency&gt;jjwt-impl&lt;/dependency&gt;
+    
+    &lt;!-- MySQL --&gt;
+    &lt;dependency&gt;mysql-connector-j&lt;/dependency&gt;
+    
+    &lt;!-- Documentation --&gt;
+    &lt;dependency&gt;springdoc-openapi-starter-webmvc-ui&lt;/dependency&gt;
+&lt;/dependencies&gt;</div>
+
+<div class="page-break"></div>
+
+<!-- ==================== 4. ARCHITECTURE ==================== -->
+<h1 id="architecture">4. Architecture du Projet</h1>
+
+<h2>4.1 Architecture en Couches</h2>
+
+<p>Le projet suit une architecture en couches typique de Spring Boot, basée sur le pattern <strong>MVC</strong> (Model-View-Controller) adapté pour les API REST :</p>
+
+<div class="diagram">
+┌─────────────────────────────────────────────────────────────────┐
+│                        CLIENT (Frontend)                        │
+│                    (Web App, Mobile App, etc.)                  │
+└─────────────────────────────────────────────────────────────────┘
+                              │
+                              │ HTTP Requests (JSON)
+                              ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                     CONTROLLER LAYER                            │
+│  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐               │
+│  │QuizController│ │AuthController│ │ScoreController│ ...        │
+│  └─────────────┘ └─────────────┘ └─────────────┘               │
+│  • Reçoit les requêtes HTTP                                     │
+│  • Valide les entrées                                           │
+│  • Délègue au Service                                           │
+│  • Retourne les réponses HTTP                                   │
+└─────────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                       SERVICE LAYER                             │
+│  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐               │
+│  │ QuizService │ │ UserService │ │ ScoreService │ ...          │
+│  └─────────────┘ └─────────────┘ └─────────────┘               │
+│  • Logique métier                                               │
+│  • Orchestration des opérations                                 │
+│  • Validation métier                                            │
+└─────────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                     REPOSITORY LAYER                            │
+│  ┌──────────────┐ ┌──────────────┐ ┌──────────────┐            │
+│  │QuizRepository│ │UserRepository│ │ScoreRepository│ ...       │
+│  └──────────────┘ └──────────────┘ └──────────────┘            │
+│  • Accès aux données                                            │
+│  • Interface avec JPA                                           │
+│  • Requêtes auto-générées                                       │
+└─────────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                        MODEL LAYER                              │
+│  ┌──────┐ ┌──────┐ ┌────────┐ ┌────────┐ ┌────────┐           │
+│  │ User │ │ Quiz │ │Question│ │Category│ │UserScore│ ...       │
+│  └──────┘ └──────┘ └────────┘ └────────┘ └────────┘           │
+│  • Entités JPA                                                  │
+│  • Mapping vers les tables SQL                                  │
+└─────────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                      DATABASE (MySQL)                           │
+│  Tables: users, quizzes, questions, categories, user_scores,   │
+│          comments, ratings, bookmarks                           │
+└─────────────────────────────────────────────────────────────────┘</div>
+
+<h2>4.2 Structure des Fichiers</h2>
+
+<div class="file-structure">
+src/main/java/com/eduquiz/
+│
+├── EduQuizApplication.java          # Point d'entrée Spring Boot
+│
+├── config/
+│   └── SecurityConfig.java          # Configuration sécurité + JWT
+│
+├── controller/                      # Couche Controller (REST)
+│   ├── AuthController.java          # Inscription, Login
+│   ├── QuizController.java          # CRUD Quiz
+│   ├── QuestionController.java      # CRUD Questions
+│   ├── CategoryController.java      # CRUD Catégories
+│   ├── ScoreController.java         # Scores utilisateurs
+│   ├── BookmarkController.java      # Favoris
+│   ├── QuizCommentController.java   # Commentaires
+│   └── QuizRatingController.java    # Notes
+│
+├── service/                         # Couche Service (Logique métier)
+│   ├── QuizService.java
+│   ├── QuestionService.java
+│   ├── CategoryService.java
+│   ├── BookmarkService.java
+│   ├── CommentService.java
+│   ├── CustomUserDetailsService.java
+│   └── ...
+│
+├── repository/                      # Couche Repository (Accès données)
+│   ├── QuizRepository.java
+│   ├── QuestionRepository.java
+│   ├── UserRepository.java
+│   ├── CategoryRepository.java
+│   ├── UserScoreRepository.java
+│   ├── BookmarkRepository.java
+│   ├── CommentRepository.java
+│   └── RatingRepository.java
+│
+├── model/                           # Entités JPA
+│   ├── User.java
+│   ├── Quiz.java
+│   ├── Question.java
+│   ├── Category.java
+│   ├── UserScore.java
+│   ├── Bookmark.java
+│   ├── Comment.java
+│   ├── Rating.java
+│   ├── Role.java                    # Enum (USER, ADMIN)
+│   └── Difficulty.java              # Enum (Easy, Medium, Hard)
+│
+├── dto/                             # Data Transfer Objects
+│   ├── QuizRequest.java
+│   ├── QuestionRequest.java
+│   ├── BookmarkRequest.java
+│   ├── CommentRequest.java
+│   ├── RatingRequest.java
+│   ├── PlayQuizRequest.java
+│   └── ...Response.java
+│
+└── security/                        # Composants sécurité
+    ├── JwtUtil.java                 # Génération/Validation JWT
+    └── JwtAuthenticationFilter.java # Filtre d'authentification</div>
+
+<div class="page-break"></div>
+
+<!-- ==================== 5. MODÈLE DE DONNÉES ==================== -->
+<h1 id="modele">5. Modèle de Données</h1>
+
+<h2>5.1 Diagramme de Classes</h2>
+
+<div class="diagram">
+┌─────────────────────┐          ┌─────────────────────┐
+│       User          │          │      Category       │
+├─────────────────────┤          ├─────────────────────┤
+│ - id: Long          │          │ - id: Long          │
+│ - username: String  │          │ - name: String      │
+│ - email: String     │          │ - description: String│
+│ - password: String  │          └─────────────────────┘
+│ - role: Role        │                    │
+│ - avatarUrl: String │                    │ 1
+│ - scoreTotal: Integer│                   │
+│ - level: String     │                    │
+│ - createdAt: DateTime│                   ▼
+└─────────────────────┘          ┌─────────────────────┐
+         │                       │        Quiz         │
+         │                       ├─────────────────────┤
+         │ *                     │ - id: Long          │
+         │                       │ - title: String     │
+         ▼                       │ - category: Category│◄────────────┐
+┌─────────────────────┐          │ - difficulty: Difficulty         │
+│     UserScore       │          │ - createdAt: DateTime│           │
+├─────────────────────┤          │ - questions: List   │           │
+│ - id: Long          │   *      │ - comments: List    │           │
+│ - user: User        │◄─────────│ - ratings: List     │           │
+│ - quiz: Quiz        │──────────►└─────────────────────┘           │
+│ - score: int        │ *                  │                        │
+│ - maxScore: int     │                    │ 1                      │
+│ - percentage: double│                    │                        │
+│ - createdAt: DateTime│                   ▼                        │
+└─────────────────────┘          ┌─────────────────────┐           │
+                                 │     Question        │           │
+                                 ├─────────────────────┤           │
+┌─────────────────────┐          │ - id: Long          │           │
+│      Comment        │          │ - quiz: Quiz        │           │
+├─────────────────────┤          │ - text: String      │           │
+│ - id: Long          │          │ - optionA: String   │           │
+│ - userId: Long      │    *     │ - optionB: String   │           │
+│ - quiz: Quiz        │◄─────────│ - optionC: String   │           │
+│ - content: String   │          │ - optionD: String   │           │
+│ - createdAt: DateTime│         │ - correctAnswer: String         │
+└─────────────────────┘          │ - explanation: String│          │
+                                 └─────────────────────┘           │
+┌─────────────────────┐                                            │
+│       Rating        │          ┌─────────────────────┐           │
+├─────────────────────┤          │     Bookmark        │           │
+│ - id: Long          │    *     ├─────────────────────┤           │
+│ - userId: Long      │◄─────────│ - id: Long          │     *     │
+│ - quiz: Quiz        │          │ - userId: Long      │───────────┘
+│ - value: Integer    │          │ - quiz: Quiz        │
+│ - createdAt: DateTime│         │ - createdAt: DateTime│
+└─────────────────────┘          └─────────────────────┘
+
+┌─────────────────┐    ┌─────────────────┐
+│ «enumeration»   │    │ «enumeration»   │
+│     Role        │    │   Difficulty    │
+├─────────────────┤    ├─────────────────┤
+│ USER            │    │ Easy            │
+│ ADMIN           │    │ Medium          │
+└─────────────────┘    │ Hard            │
+                       └─────────────────┘</div>
+
+<h2>5.2 Description des Entités</h2>
+
+<table>
+    <tr>
+        <th>Entité</th>
+        <th>Description</th>
+        <th>Relations</th>
+    </tr>
+    <tr>
+        <td><strong>User</strong></td>
+        <td>Utilisateur de la plateforme (joueur ou admin)</td>
+        <td>1-N avec UserScore</td>
+    </tr>
+    <tr>
+        <td><strong>Quiz</strong></td>
+        <td>Un quiz contenant plusieurs questions</td>
+        <td>N-1 avec Category, 1-N avec Question, Comment, Rating</td>
+    </tr>
+    <tr>
+        <td><strong>Question</strong></td>
+        <td>Question à choix multiples (4 options)</td>
+        <td>N-1 avec Quiz</td>
+    </tr>
+    <tr>
+        <td><strong>Category</strong></td>
+        <td>Catégorie de quiz (ex: Science, Histoire)</td>
+        <td>1-N avec Quiz</td>
+    </tr>
+    <tr>
+        <td><strong>UserScore</strong></td>
+        <td>Score d'un utilisateur sur un quiz</td>
+        <td>N-1 avec User et Quiz</td>
+    </tr>
+    <tr>
+        <td><strong>Comment</strong></td>
+        <td>Commentaire sur un quiz</td>
+        <td>N-1 avec Quiz</td>
+    </tr>
+    <tr>
+        <td><strong>Rating</strong></td>
+        <td>Note (1-5) donnée à un quiz</td>
+        <td>N-1 avec Quiz</td>
+    </tr>
+    <tr>
+        <td><strong>Bookmark</strong></td>
+        <td>Quiz ajouté en favoris</td>
+        <td>N-1 avec Quiz</td>
+    </tr>
+</table>
+
+<h2>5.3 Exemple d'Entité JPA</h2>
+
+<div class="code-block">@Entity
+@Table(name = "quizzes")
+public class Quiz {
+    
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, length = 150)
+    private String title;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "category_id")
+    private Category category;
+
+    @Enumerated(EnumType.STRING)
+    private Difficulty difficulty;
+
+    @Column(name = "created_at")
+    private LocalDateTime createdAt = LocalDateTime.now();
+
+    @OneToMany(mappedBy = "quiz", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference
+    private List&lt;Question&gt; questions = new ArrayList&lt;&gt;();
+
+    // Getters, Setters...
+}</div>
+
+<div class="page-break"></div>
+
+<!-- ==================== 6. FONCTIONNALITÉS ==================== -->
+<h1 id="fonctionnalites">6. Fonctionnalités</h1>
+
+<h2>6.1 Authentification</h2>
+
+<table>
+    <tr>
+        <th>Endpoint</th>
+        <th>Méthode</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td><code>/api/auth/register</code></td>
+        <td>POST</td>
+        <td>Inscription d'un nouvel utilisateur</td>
+    </tr>
+    <tr>
+        <td><code>/api/auth/login</code></td>
+        <td>POST</td>
+        <td>Connexion, retourne un token JWT</td>
+    </tr>
+</table>
+
+<h2>6.2 Gestion des Quiz</h2>
+
+<table>
+    <tr>
+        <th>Endpoint</th>
+        <th>Méthode</th>
+        <th>Accès</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td><code>/api/quizzes</code></td>
+        <td>GET</td>
+        <td>Public</td>
+        <td>Liste tous les quiz (filtres: categoryId, difficulty)</td>
+    </tr>
+    <tr>
+        <td><code>/api/quizzes/{id}</code></td>
+        <td>GET</td>
+        <td>Public</td>
+        <td>Détails d'un quiz avec ses questions</td>
+    </tr>
+    <tr>
+        <td><code>/api/quizzes</code></td>
+        <td>POST</td>
+        <td>Admin</td>
+        <td>Créer un nouveau quiz</td>
+    </tr>
+    <tr>
+        <td><code>/api/quizzes/{id}</code></td>
+        <td>PUT</td>
+        <td>Admin</td>
+        <td>Modifier un quiz</td>
+    </tr>
+    <tr>
+        <td><code>/api/quizzes/{id}</code></td>
+        <td>DELETE</td>
+        <td>Admin</td>
+        <td>Supprimer un quiz</td>
+    </tr>
+</table>
+
+<h2>6.3 Gestion des Questions</h2>
+
+<table>
+    <tr>
+        <th>Endpoint</th>
+        <th>Méthode</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td><code>/api/quizzes/{quizId}/questions</code></td>
+        <td>GET</td>
+        <td>Liste les questions d'un quiz</td>
+    </tr>
+    <tr>
+        <td><code>/api/quizzes/{quizId}/questions</code></td>
+        <td>POST</td>
+        <td>Ajouter une question (Admin)</td>
+    </tr>
+    <tr>
+        <td><code>/api/quizzes/{quizId}/questions/{id}</code></td>
+        <td>PUT</td>
+        <td>Modifier une question (Admin)</td>
+    </tr>
+    <tr>
+        <td><code>/api/quizzes/{quizId}/questions/{id}</code></td>
+        <td>DELETE</td>
+        <td>Supprimer une question (Admin)</td>
+    </tr>
+</table>
+
+<h2>6.4 Scores, Commentaires, Notes, Favoris</h2>
+
+<table>
+    <tr>
+        <th>Fonctionnalité</th>
+        <th>Endpoints</th>
+    </tr>
+    <tr>
+        <td>Scores</td>
+        <td><code>POST /api/quizzes/{id}/play</code> - Soumettre ses réponses et obtenir son score</td>
+    </tr>
+    <tr>
+        <td>Top Scores</td>
+        <td><code>GET /api/quizzes/{id}/top-scores</code> - Classement des meilleurs scores</td>
+    </tr>
+    <tr>
+        <td>Commentaires</td>
+        <td><code>GET/POST /api/quizzes/{id}/comments</code></td>
+    </tr>
+    <tr>
+        <td>Notes</td>
+        <td><code>GET/POST /api/quizzes/{id}/rating</code></td>
+    </tr>
+    <tr>
+        <td>Favoris</td>
+        <td><code>POST/DELETE /api/quizzes/{id}/bookmark</code></td>
+    </tr>
+</table>
+
+<div class="page-break"></div>
+
+<!-- ==================== 7. SÉCURITÉ ==================== -->
+<h1 id="securite">7. Sécurité</h1>
+
+<h2>7.1 Authentification JWT</h2>
+
+<p>L'application utilise des <strong>JSON Web Tokens (JWT)</strong> pour l'authentification stateless :</p>
+
+<div class="diagram">
+┌──────────┐                                    ┌──────────┐
+│  Client  │                                    │  Server  │
+└────┬─────┘                                    └────┬─────┘
+     │                                               │
+     │  1. POST /api/auth/login                      │
+     │     {email, password}                         │
+     │──────────────────────────────────────────────►│
+     │                                               │
+     │  2. Vérification credentials                  │
+     │                                               │
+     │  3. Génération JWT                            │
+     │◄──────────────────────────────────────────────│
+     │     {token: "eyJhbGciOiJIUzI1NiIs..."}       │
+     │                                               │
+     │  4. Requête avec token                        │
+     │     Authorization: Bearer eyJhbGci...         │
+     │──────────────────────────────────────────────►│
+     │                                               │
+     │  5. Validation JWT + extraction user          │
+     │                                               │
+     │  6. Réponse                                   │
+     │◄──────────────────────────────────────────────│
+     │                                               │</div>
+
+<h2>7.2 Structure du Token JWT</h2>
+
+<div class="code-block">// Header
+{
+  "alg": "HS256",
+  "typ": "JWT"
+}
+
+// Payload
+{
+  "sub": "user@email.com",
+  "iat": 1702300800,
+  "exp": 1702387200
+}
+
+// Signature
+HMACSHA256(base64UrlEncode(header) + "." + base64UrlEncode(payload), secret)</div>
+
+<h2>7.3 Contrôle d'Accès par Rôles</h2>
+
+<table>
+    <tr>
+        <th>Ressource</th>
+        <th>USER</th>
+        <th>ADMIN</th>
+        <th>Public</th>
+    </tr>
+    <tr>
+        <td>GET /api/quizzes</td>
+        <td>✅</td>
+        <td>✅</td>
+        <td>✅</td>
+    </tr>
+    <tr>
+        <td>POST /api/quizzes</td>
+        <td>❌</td>
+        <td>✅</td>
+        <td>❌</td>
+    </tr>
+    <tr>
+        <td>PUT/DELETE /api/quizzes/{id}</td>
+        <td>❌</td>
+        <td>✅</td>
+        <td>❌</td>
+    </tr>
+    <tr>
+        <td>POST /api/quizzes/{id}/play</td>
+        <td>✅</td>
+        <td>✅</td>
+        <td>❌</td>
+    </tr>
+    <tr>
+        <td>POST /api/quizzes/{id}/comments</td>
+        <td>✅</td>
+        <td>✅</td>
+        <td>❌</td>
+    </tr>
+</table>
+
+<h2>7.4 Configuration Spring Security</h2>
+
+<div class="code-block">@Configuration
+@EnableMethodSecurity
+public class SecurityConfig {
+
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http, JwtAuthenticationFilter jwtFilter) {
+        http
+            .csrf(AbstractHttpConfigurer::disable)
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/api/auth/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/quizzes/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/categories/**").permitAll()
+                .anyRequest().authenticated()
+            )
+            .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
+        
+        http.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
+        
+        return http.build();
+    }
+
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+}</div>
+
+<div class="page-break"></div>
+
+<!-- ==================== 8. API REST ==================== -->
+<h1 id="api">8. API REST</h1>
+
+<h2>8.1 Conventions</h2>
+
+<div class="info-box">
+    <p><strong>Format des données :</strong> JSON</p>
+    <p><strong>Authentification :</strong> Bearer Token (JWT) dans le header <code>Authorization</code></p>
+    <p><strong>Codes HTTP utilisés :</strong></p>
+    <ul style="margin-top: 10px;">
+        <li><code>200 OK</code> - Succès</li>
+        <li><code>201 Created</code> - Ressource créée</li>
+        <li><code>204 No Content</code> - Suppression réussie</li>
+        <li><code>400 Bad Request</code> - Erreur de validation</li>
+        <li><code>401 Unauthorized</code> - Non authentifié</li>
+        <li><code>403 Forbidden</code> - Accès refusé</li>
+        <li><code>404 Not Found</code> - Ressource non trouvée</li>
+    </ul>
+</div>
+
+<h2>8.2 Exemples de Requêtes</h2>
+
+<h3>Inscription</h3>
+<div class="code-block">POST /api/auth/register
+Content-Type: application/json
+
+{
+    "username": "john_doe",
+    "email": "john@example.com",
+    "password": "securePassword123"
+}</div>
+
+<h3>Connexion</h3>
+<div class="code-block">POST /api/auth/login
+Content-Type: application/json
+
+{
+    "email": "john@example.com",
+    "password": "securePassword123"
+}
+
+// Réponse
+{
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+    "user": {
+        "id": 1,
+        "username": "john_doe",
+        "email": "john@example.com",
+        "role": "USER"
+    }
+}</div>
+
+<h3>Créer un Quiz (Admin)</h3>
+<div class="code-block">POST /api/quizzes
+Authorization: Bearer eyJhbGciOiJIUzI1NiIs...
+Content-Type: application/json
+
+{
+    "title": "Quiz sur l'Histoire de France",
+    "categoryId": 2,
+    "difficulty": "Medium"
+}</div>
+
+<h3>Jouer un Quiz</h3>
+<div class="code-block">POST /api/quizzes/5/play
+Authorization: Bearer eyJhbGciOiJIUzI1NiIs...
+Content-Type: application/json
+
+{
+    "answers": [
+        {"questionId": 10, "answer": "A"},
+        {"questionId": 11, "answer": "C"},
+        {"questionId": 12, "answer": "B"}
+    ]
+}
+
+// Réponse
+{
+    "score": 2,
+    "maxScore": 3,
+    "percentage": 66.67,
+    "details": [...]
+}</div>
+
+<div class="page-break"></div>
+
+<!-- ==================== 9. CONCEPTS ET DESIGN PATTERNS ==================== -->
+<h1 id="concepts">9. Concepts et Design Patterns</h1>
+
+<h2>9.1 Injection de Dépendances (DI) et IoC</h2>
+
+<p>Spring gère automatiquement la création et l'injection des objets :</p>
+
+<div class="code-block">@Service
+public class QuizService {
+    
+    private final QuizRepository quizRepository;       // Dépendance
+    private final CategoryRepository categoryRepository;
+    
+    // Injection par constructeur - Spring injecte automatiquement
+    public QuizService(QuizRepository quizRepository, 
+                       CategoryRepository categoryRepository) {
+        this.quizRepository = quizRepository;
+        this.categoryRepository = categoryRepository;
+    }
+}</div>
+
+<div class="info-box">
+    <strong>Avantages :</strong>
+    <ul>
+        <li>Couplage faible entre les composants</li>
+        <li>Facilite les tests (injection de mocks)</li>
+        <li>Le conteneur gère le cycle de vie</li>
+    </ul>
+</div>
+
+<h2>9.2 Design Patterns Utilisés</h2>
+
+<table>
+    <tr>
+        <th>Pattern</th>
+        <th>Utilisation</th>
+        <th>Exemple dans le projet</th>
+    </tr>
+    <tr>
+        <td><strong>Singleton</strong></td>
+        <td>Une seule instance par classe</td>
+        <td>Toutes les classes <code>@Service</code>, <code>@Repository</code>, <code>@Controller</code></td>
+    </tr>
+    <tr>
+        <td><strong>Factory Method</strong></td>
+        <td>Méthodes qui créent des objets</td>
+        <td>Méthodes <code>@Bean</code> dans <code>SecurityConfig</code></td>
+    </tr>
+    <tr>
+        <td><strong>Proxy</strong></td>
+        <td>Implémentation générée dynamiquement</td>
+        <td>Interfaces <code>Repository</code> (Spring Data JPA)</td>
+    </tr>
+    <tr>
+        <td><strong>Adapter</strong></td>
+        <td>Convertit une interface en une autre</td>
+        <td><code>CustomUserDetailsService</code> (User → UserDetails)</td>
+    </tr>
+    <tr>
+        <td><strong>DTO</strong></td>
+        <td>Sépare représentation externe/interne</td>
+        <td><code>QuizRequest</code>, <code>CommentResponse</code>, etc.</td>
+    </tr>
+    <tr>
+        <td><strong>Repository</strong></td>
+        <td>Abstraction de l'accès aux données</td>
+        <td>Toutes les interfaces <code>*Repository</code></td>
+    </tr>
+</table>
+
+<h2>9.3 Pattern Singleton</h2>
+
+<div class="code-block">@Service  // Spring ne crée qu'UNE seule instance
+public class QuizService {
+    // Cette instance est partagée dans toute l'application
+}
+
+@Repository  // Singleton également
+public interface QuizRepository extends JpaRepository&lt;Quiz, Long&gt; {
+}</div>
+
+<h2>9.4 Pattern Factory Method</h2>
+
+<div class="code-block">@Configuration
+public class SecurityConfig {
+
+    @Bean  // Factory Method - crée et retourne un objet
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+
+    @Bean  // Factory Method
+    public JwtAuthenticationFilter jwtAuthenticationFilter(JwtUtil jwtUtil, 
+                                   CustomUserDetailsService userDetailsService) {
+        return new JwtAuthenticationFilter(jwtUtil, userDetailsService);
+    }
+}</div>
+
+<h2>9.5 Pattern Adapter</h2>
+
+<div class="code-block">@Service
+public class CustomUserDetailsService implements UserDetailsService {
+
+    @Override
+    public UserDetails loadUserByUsername(String email) {
+        User user = userRepository.findByEmail(email)...;
+        
+        // ADAPTE mon modèle User vers l'interface UserDetails de Spring
+        return org.springframework.security.core.userdetails.User.builder()
+            .username(user.getEmail())
+            .password(user.getPassword())
+            .authorities(new SimpleGrantedAuthority("ROLE_" + user.getRole().name()))
+            .build();
+    }
+}</div>
+
+<h2>9.6 Pattern Proxy (Spring Data JPA)</h2>
+
+<div class="code-block">// Interface sans implémentation
+@Repository
+public interface QuizRepository extends JpaRepository&lt;Quiz, Long&gt; {
+    
+    List&lt;Quiz&gt; findByCategoryId(Long categoryId);
+    // Spring génère automatiquement : SELECT * FROM quizzes WHERE category_id = ?
+    
+    List&lt;Quiz&gt; findByDifficulty(Difficulty difficulty);
+    // Spring génère automatiquement : SELECT * FROM quizzes WHERE difficulty = ?
+}
+
+// Au runtime, Spring crée un PROXY qui implémente cette interface</div>
+
+<h2>9.7 JPA / Hibernate vs JDBC</h2>
+
+<table>
+    <tr>
+        <th>Technologie</th>
+        <th>Niveau</th>
+        <th>Dans ce projet</th>
+    </tr>
+    <tr>
+        <td><strong>JDBC</strong></td>
+        <td>Bas niveau - SQL manuel</td>
+        <td>Utilisé en interne par Hibernate</td>
+    </tr>
+    <tr>
+        <td><strong>JPA</strong></td>
+        <td>Spécification/Standard</td>
+        <td>Annotations <code>@Entity</code>, <code>@ManyToOne</code>, etc.</td>
+    </tr>
+    <tr>
+        <td><strong>Hibernate</strong></td>
+        <td>Implémentation ORM de JPA</td>
+        <td>Mapping automatique objets ↔ tables</td>
+    </tr>
+    <tr>
+        <td><strong>Spring Data JPA</strong></td>
+        <td>Abstraction au-dessus de JPA</td>
+        <td><code>JpaRepository</code>, query methods</td>
+    </tr>
+</table>
+
+<div class="page-break"></div>
+
+<!-- ==================== 10. CONCLUSION ==================== -->
+<h1 id="conclusion">10. Conclusion</h1>
+
+<h2>10.1 Bilan</h2>
+
+<p>Ce projet <strong>EduQuiz</strong> a permis de mettre en pratique l'ensemble des concepts vus en cours de développement web :</p>
+
+<ul>
+    <li><strong>Architecture en couches</strong> : Séparation claire entre Controller, Service, Repository et Model</li>
+    <li><strong>Injection de dépendances</strong> : Gestion automatique des dépendances par Spring</li>
+    <li><strong>Design patterns</strong> : Singleton, Factory, Adapter, Proxy, DTO</li>
+    <li><strong>Persistance JPA/Hibernate</strong> : Mapping objet-relationnel sans SQL manuel</li>
+    <li><strong>API REST</strong> : Endpoints bien structurés avec Spring MVC</li>
+    <li><strong>Sécurité</strong> : Authentification JWT et contrôle d'accès par rôles</li>
+</ul>
+
+<h2>10.2 Compétences Acquises</h2>
+
+<table>
+    <tr>
+        <th>Domaine</th>
+        <th>Compétences</th>
+    </tr>
+    <tr>
+        <td>Backend</td>
+        <td>Spring Boot, Spring MVC, Spring Security, Spring Data JPA</td>
+    </tr>
+    <tr>
+        <td>Base de données</td>
+        <td>Modélisation relationnelle, JPA/Hibernate, MySQL</td>
+    </tr>
+    <tr>
+        <td>Sécurité</td>
+        <td>JWT, BCrypt, RBAC (Role-Based Access Control)</td>
+    </tr>
+    <tr>
+        <td>Architecture</td>
+        <td>REST API, Architecture en couches, Design patterns</td>
+    </tr>
+</table>
+
+<h2>10.3 Perspectives d'Évolution</h2>
+
+<ul>
+    <li>Ajout de tests unitaires et d'intégration</li>
+    <li>Mise en cache avec Redis</li>
+    <li>Pagination des résultats</li>
+    <li>Notifications en temps réel (WebSocket)</li>
+    <li>Déploiement sur le cloud (Docker, Kubernetes)</li>
+</ul>
+
+<div class="info-box" style="margin-top: 40px; background: linear-gradient(135deg, #c6f6d5 0%, #9ae6b4 100%); border-color: #38a169;">
+    <p style="text-align: center; font-size: 1.1em;">
+        <strong>Le projet EduQuiz démontre une maîtrise des concepts fondamentaux du développement web backend avec Spring Boot.</strong>
+    </p>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<div class="footer">
+    <p><strong>EduQuiz</strong> - Rapport de Projet</p>
+    <p>Développement Web Backend - Spring Boot 3</p>
+    <p>Décembre 2025</p>
+</div>
+
+</body>
+</html>

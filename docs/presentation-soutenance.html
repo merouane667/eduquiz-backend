@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduQuiz - Présentation Soutenance</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: #333;
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 40px 30px;
+            background: #fff;
+        }
+        h1 {
+            color: #1a365d;
+            text-align: center;
+            font-size: 2.2em;
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            font-size: 1.1em;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #4299e1;
+            padding-bottom: 20px;
+        }
+        h2 {
+            color: #2b6cb0;
+            margin-top: 40px;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        h2::before {
+            content: "🎤";
+        }
+        h3 {
+            color: #2d3748;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        .speech {
+            background: linear-gradient(135deg, #ebf8ff 0%, #e6fffa 100%);
+            border-left: 4px solid #4299e1;
+            padding: 20px 25px;
+            margin: 15px 0;
+            border-radius: 0 10px 10px 0;
+            font-style: italic;
+        }
+        .speech p {
+            margin-bottom: 12px;
+        }
+        .speech p:last-child {
+            margin-bottom: 0;
+        }
+        .code-box {
+            background: #1a202c;
+            color: #e2e8f0;
+            padding: 18px 20px;
+            border-radius: 8px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.88em;
+            overflow-x: auto;
+            margin: 15px 0;
+            white-space: pre;
+        }
+        .structure {
+            background: #2d3748;
+            color: #a0aec0;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.85em;
+            margin: 15px 0;
+        }
+        .note {
+            background: #fffaf0;
+            border: 1px solid #ed8936;
+            padding: 12px 18px;
+            border-radius: 6px;
+            margin: 15px 0;
+            font-size: 0.95em;
+        }
+        .note::before {
+            content: "💡 ";
+        }
+        .concept-tag {
+            display: inline-block;
+            background: #805ad5;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin: 3px 2px;
+            font-weight: 500;
+        }
+        .concept-tag.green { background: #38a169; }
+        .concept-tag.blue { background: #3182ce; }
+        .concept-tag.orange { background: #dd6b20; }
+        .concept-tag.red { background: #e53e3e; }
+        .page-break {
+            page-break-after: always;
+            margin: 40px 0;
+            border-bottom: 1px dashed #cbd5e0;
+        }
+        .arrow {
+            text-align: center;
+            font-size: 1.5em;
+            color: #718096;
+            margin: 10px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            border: 1px solid #e2e8f0;
+            padding: 10px 12px;
+            text-align: left;
+        }
+        th {
+            background: #4299e1;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background: #f7fafc;
+        }
+        @media print {
+            body { padding: 20px; }
+            .page-break { page-break-after: always; }
+            .speech { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+<h1>🎓 EduQuiz - Soutenance</h1>
+<p class="subtitle">Présentation du Backend Spring Boot</p>
+
+<!-- ======================= INTRODUCTION ======================= -->
+<h2>Introduction</h2>
+
+<div class="speech">
+    <p>Bonjour, je vais vous présenter <strong>EduQuiz</strong>, une plateforme de quiz éducatifs que j'ai développée.</p>
+    
+    <p>L'application permet aux utilisateurs de :</p>
+    <ul style="margin: 10px 0 10px 20px;">
+        <li>Passer des quiz classés par catégorie et niveau de difficulté</li>
+        <li>Consulter leurs scores et leur progression</li>
+        <li>Ajouter des quiz en favoris, laisser des commentaires et des notes</li>
+    </ul>
+    
+    <p>Les administrateurs peuvent créer et gérer les quiz et les questions.</p>
+    
+    <p>J'ai développé le backend en <strong>Spring Boot 3</strong> avec <strong>MySQL</strong> comme base de données 
+    et <strong>JWT</strong> pour l'authentification sécurisée.</p>
+    
+    <p>Je vais maintenant vous montrer la structure du code et vous expliquer les principes utilisés dans chaque partie.</p>
+</div>
+
+<!-- ======================= STRUCTURE GÉNÉRALE ======================= -->
+<h2>Structure Générale du Projet</h2>
+
+<div class="speech">
+    <p>Voici la structure de mon projet. J'ai organisé le code en plusieurs packages, 
+    chacun ayant un rôle précis. C'est l'architecture en couches, typique de Spring Boot :</p>
+</div>
+
+<div class="structure">
+src/main/java/com/eduquiz/
+├── EduQuizApplication.java      ← Point d'entrée
+├── config/                      ← Configuration (sécurité)
+├── controller/                  ← Endpoints REST (API)
+├── service/                     ← Logique métier
+├── repository/                  ← Accès base de données
+├── model/                       ← Entités JPA (tables)
+├── dto/                         ← Objets de transfert
+└── security/                    ← JWT, filtres
+</div>
+
+<div class="speech">
+    <p>Cette organisation suit le pattern <strong>MVC</strong> adapté pour les API REST. 
+    Chaque couche a une responsabilité unique, ce qui rend le code maintenable et testable.</p>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ======================= MODEL ======================= -->
+<h2>Couche Model (Entités)</h2>
+
+<div class="speech">
+    <p>Commençons par la couche <strong>Model</strong>. C'est ici que je définis mes entités, 
+    c'est-à-dire les classes Java qui correspondent aux tables de ma base de données.</p>
+    
+    <p>Voici par exemple mon entité <strong>Quiz</strong> :</p>
+</div>
+
+<div class="code-box">@Entity                                    // Indique que c'est une entité JPA
+@Table(name = "quizzes")                   // Nom de la table SQL
+public class Quiz {
+
+    @Id                                    // Clé primaire
+    @GeneratedValue(strategy = GenerationType.IDENTITY)  // Auto-increment
+    private Long id;
+
+    @Column(nullable = false, length = 150)
+    private String title;
+
+    @ManyToOne(fetch = FetchType.LAZY)     // Relation N-1 avec Category
+    @JoinColumn(name = "category_id")
+    private Category category;
+
+    @OneToMany(mappedBy = "quiz", cascade = CascadeType.ALL)  // Relation 1-N
+    private List&lt;Question&gt; questions;
+
+    // getters et setters...
+}</div>
+
+<div class="speech">
+    <p><strong>Principe utilisé ici :</strong> C'est <strong>JPA</strong> (Java Persistence API) 
+    avec <strong>Hibernate</strong> comme implémentation. Les annotations comme <code>@Entity</code>, 
+    <code>@Table</code>, <code>@ManyToOne</code> permettent de mapper automatiquement 
+    mes objets Java vers les tables SQL.</p>
+    
+    <p>Je n'écris pas de SQL, Hibernate s'en charge grâce à l'<strong>ORM</strong> (Object-Relational Mapping).</p>
+</div>
+
+<p><span class="concept-tag blue">JPA</span> <span class="concept-tag green">Hibernate (ORM)</span> <span class="concept-tag">Mapping Objet-Relationnel</span></p>
+
+<div class="page-break"></div>
+
+<!-- ======================= REPOSITORY ======================= -->
+<h2>Couche Repository</h2>
+
+<div class="speech">
+    <p>Passons à la couche <strong>Repository</strong>. C'est l'interface d'accès aux données.</p>
+    
+    <p>Voici mon <strong>QuizRepository</strong> :</p>
+</div>
+
+<div class="code-box">@Repository
+public interface QuizRepository extends JpaRepository&lt;Quiz, Long&gt; {
+
+    List&lt;Quiz&gt; findByCategoryId(Long categoryId);
+    
+    List&lt;Quiz&gt; findByDifficulty(Difficulty difficulty);
+}</div>
+
+<div class="speech">
+    <p>Vous remarquez que c'est une <strong>interface</strong>, et je n'ai écrit 
+    <strong>aucune implémentation</strong>. C'est la magie de <strong>Spring Data JPA</strong>.</p>
+    
+    <p><strong>Comment ça marche ?</strong></p>
+    <ul style="margin: 10px 0 10px 20px;">
+        <li>En héritant de <code>JpaRepository</code>, j'obtiens automatiquement les méthodes 
+        <code>save()</code>, <code>findById()</code>, <code>findAll()</code>, <code>delete()</code>, etc.</li>
+        <li>Pour mes méthodes personnalisées, Spring analyse le <strong>nom de la méthode</strong> 
+        et génère la requête SQL correspondante.</li>
+    </ul>
+    
+    <p>Par exemple, <code>findByCategoryId(Long categoryId)</code> devient automatiquement :</p>
+</div>
+
+<div class="code-box">SELECT * FROM quizzes WHERE category_id = ?</div>
+
+<div class="speech">
+    <p><strong>Principes utilisés :</strong></p>
+    <ul style="margin: 10px 0 10px 20px;">
+        <li><strong>Pattern Proxy</strong> : Spring crée une implémentation dynamique au runtime</li>
+        <li><strong>Convention over Configuration</strong> : le nom de la méthode définit la requête</li>
+    </ul>
+</div>
+
+<p><span class="concept-tag">Spring Data JPA</span> <span class="concept-tag orange">Proxy Pattern</span> <span class="concept-tag green">Query Methods</span></p>
+
+<div class="page-break"></div>
+
+<!-- ======================= SERVICE ======================= -->
+<h2>Couche Service</h2>
+
+<div class="speech">
+    <p>Maintenant, la couche <strong>Service</strong>. C'est ici que j'écris la <strong>logique métier</strong>.</p>
+    
+    <p>Voici mon <strong>QuizService</strong> :</p>
+</div>
+
+<div class="code-box">@Service                                          // Annotation Spring
+public class QuizService {
+
+    private final QuizRepository quizRepository;       // Dépendance
+    private final CategoryRepository categoryRepository;
+
+    // Injection par constructeur
+    public QuizService(QuizRepository quizRepository, 
+                       CategoryRepository categoryRepository) {
+        this.quizRepository = quizRepository;
+        this.categoryRepository = categoryRepository;
+    }
+
+    public Quiz create(String title, Long categoryId, Difficulty difficulty) {
+        Category category = categoryRepository.findById(categoryId)
+            .orElseThrow(() -> new ResponseStatusException(
+                HttpStatus.BAD_REQUEST, "Category not found"));
+
+        Quiz quiz = new Quiz();
+        quiz.setTitle(title);
+        quiz.setCategory(category);
+        quiz.setDifficulty(difficulty);
+        
+        return quizRepository.save(quiz);
+    }
+}</div>
+
+<div class="speech">
+    <p><strong>Principes utilisés ici :</strong></p>
+    
+    <p><strong>1. Injection de Dépendances (DI)</strong> : Je déclare mes dépendances 
+    (<code>QuizRepository</code>, <code>CategoryRepository</code>) et Spring les injecte 
+    automatiquement via le constructeur. Je ne fais jamais <code>new QuizRepository()</code>.</p>
+    
+    <p><strong>2. Inversion of Control (IoC)</strong> : C'est le conteneur Spring qui gère 
+    le cycle de vie des objets, pas moi. Il décide quand créer les instances et comment les connecter.</p>
+    
+    <p><strong>3. Pattern Singleton</strong> : L'annotation <code>@Service</code> fait que 
+    Spring ne crée qu'<strong>une seule instance</strong> de <code>QuizService</code> 
+    pour toute l'application.</p>
+</div>
+
+<p><span class="concept-tag red">Injection de Dépendances</span> <span class="concept-tag red">IoC</span> <span class="concept-tag orange">Singleton</span></p>
+
+<div class="page-break"></div>
+
+<!-- ======================= CONTROLLER ======================= -->
+<h2>Couche Controller</h2>
+
+<div class="speech">
+    <p>Enfin, la couche <strong>Controller</strong>. C'est le point d'entrée de mon API REST, 
+    elle reçoit les requêtes HTTP et retourne les réponses.</p>
+    
+    <p>Voici mon <strong>QuizController</strong> :</p>
+</div>
+
+<div class="code-box">@RestController                              // Contrôleur REST
+@RequestMapping("/api/quizzes")              // URL de base
+public class QuizController {
+
+    private final QuizService service;
+
+    public QuizController(QuizService service) {   // Injection de dépendances
+        this.service = service;
+    }
+
+    @GetMapping                              // GET /api/quizzes
+    public ResponseEntity&lt;List&lt;Quiz&gt;&gt; list(
+            @RequestParam(required = false) Long categoryId,
+            @RequestParam(required = false) Difficulty difficulty) {
+        return ResponseEntity.ok(service.listAll(categoryId, difficulty));
+    }
+
+    @GetMapping("/{id}")                     // GET /api/quizzes/123
+    public ResponseEntity&lt;Quiz&gt; get(@PathVariable Long id) {
+        return ResponseEntity.ok(service.findById(id));
+    }
+
+    @PostMapping                             // POST /api/quizzes
+    @PreAuthorize("hasRole('ADMIN')")        // Sécurité : admin seulement
+    public ResponseEntity&lt;Quiz&gt; create(@RequestBody QuizRequest req) {
+        Quiz created = service.create(req.getTitle(), req.getCategoryId(), 
+                                       req.getDifficulty());
+        return ResponseEntity.created(URI.create("/api/quizzes/" + created.getId()))
+                             .body(created);
+    }
+}</div>
+
+<div class="speech">
+    <p><strong>Principes utilisés :</strong></p>
+    
+    <p><strong>Spring MVC</strong> : Les annotations <code>@GetMapping</code>, <code>@PostMapping</code>, 
+    <code>@PutMapping</code>, <code>@DeleteMapping</code> correspondent aux méthodes HTTP.</p>
+    
+    <p><code>@PathVariable</code> extrait les variables de l'URL (comme <code>{id}</code>), 
+    <code>@RequestBody</code> convertit automatiquement le JSON en objet Java.</p>
+    
+    <p>Encore une fois, l'<strong>injection de dépendances</strong> : le service est injecté dans le contrôleur.</p>
+</div>
+
+<p><span class="concept-tag blue">Spring MVC</span> <span class="concept-tag green">REST API</span> <span class="concept-tag red">Injection de Dépendances</span></p>
+
+<div class="page-break"></div>
+
+<!-- ======================= DTO ======================= -->
+<h2>Les DTOs (Data Transfer Objects)</h2>
+
+<div class="speech">
+    <p>J'utilise aussi des <strong>DTOs</strong> pour séparer ce que le client envoie/reçoit 
+    de la structure interne de mes entités.</p>
+</div>
+
+<div class="code-box">// DTO - ce que le client envoie pour créer un quiz
+public class QuizRequest {
+    private String title;
+    private Long categoryId;         // Juste l'ID, pas l'objet complet
+    private Difficulty difficulty;
+    
+    // getters et setters
+}
+
+// Entité - structure complète en base de données
+@Entity
+public class Quiz {
+    private Long id;
+    private String title;
+    private Category category;       // Objet complet avec relations
+    private List&lt;Question&gt; questions;
+    private List&lt;Comment&gt; comments;
+    // ...
+}</div>
+
+<div class="speech">
+    <p><strong>Pourquoi des DTOs ?</strong></p>
+    <ul style="margin: 10px 0 10px 20px;">
+        <li>Le client n'a pas besoin de connaître la structure interne</li>
+        <li>Sécurité : on ne expose pas tout</li>
+        <li>Flexibilité : on peut modifier l'entité sans casser l'API</li>
+    </ul>
+    
+    <p>C'est le <strong>pattern DTO</strong>, très courant dans les API REST.</p>
+</div>
+
+<p><span class="concept-tag orange">DTO Pattern</span> <span class="concept-tag">Séparation des responsabilités</span></p>
+
+<div class="page-break"></div>
+
+<!-- ======================= CONFIG / FACTORY ======================= -->
+<h2>Configuration et Pattern Factory</h2>
+
+<div class="speech">
+    <p>Dans mon package <strong>config</strong>, j'ai la configuration de sécurité. 
+    C'est ici qu'on voit le <strong>pattern Factory</strong>.</p>
+</div>
+
+<div class="code-box">@Configuration                               // Classe de configuration Spring
+@EnableMethodSecurity
+public class SecurityConfig {
+
+    @Bean                                    // Factory Method
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();  // Crée et retourne un objet
+    }
+
+    @Bean                                    // Factory Method
+    public JwtAuthenticationFilter jwtAuthenticationFilter(
+            JwtUtil jwtUtil, 
+            CustomUserDetailsService userDetailsService) {
+        return new JwtAuthenticationFilter(jwtUtil, userDetailsService);
+    }
+
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http, ...) {
+        http
+            .csrf(AbstractHttpConfigurer::disable)
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/api/auth/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/quizzes/**").permitAll()
+                .anyRequest().authenticated()
+            );
+        // ...
+    }
+}</div>
+
+<div class="speech">
+    <p><strong>Pattern Factory Method</strong> : Les méthodes annotées <code>@Bean</code> sont 
+    des <em>factory methods</em>. Elles créent et retournent des objets que Spring va gérer.</p>
+    
+    <p>Par exemple, <code>passwordEncoder()</code> crée un <code>BCryptPasswordEncoder</code>. 
+    Partout où j'ai besoin d'un <code>PasswordEncoder</code>, Spring injectera cette instance.</p>
+</div>
+
+<p><span class="concept-tag orange">Factory Pattern</span> <span class="concept-tag">@Bean</span> <span class="concept-tag green">Configuration</span></p>
+
+<div class="page-break"></div>
+
+<!-- ======================= ADAPTER ======================= -->
+<h2>Pattern Adapter</h2>
+
+<div class="speech">
+    <p>Un autre pattern que j'utilise est l'<strong>Adapter</strong>, dans mon service d'authentification.</p>
+    
+    <p>Spring Security a besoin d'un objet <code>UserDetails</code>, mais moi j'ai mon propre modèle <code>User</code>. 
+    Je dois donc <strong>adapter</strong> l'un vers l'autre.</p>
+</div>
+
+<div class="code-box">@Service
+public class CustomUserDetailsService implements UserDetailsService {
+
+    private final UserRepository userRepository;
+
+    public CustomUserDetailsService(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
+
+    @Override
+    public UserDetails loadUserByUsername(String email) {
+        // Récupère MON User depuis la base
+        User user = userRepository.findByEmail(email)
+            .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+
+        // ADAPTE mon User vers le UserDetails de Spring Security
+        return org.springframework.security.core.userdetails.User.builder()
+            .username(user.getEmail())
+            .password(user.getPassword())
+            .authorities(new SimpleGrantedAuthority("ROLE_" + user.getRole().name()))
+            .build();
+    }
+}</div>
+
+<div class="speech">
+    <p><strong>Pattern Adapter</strong> : Cette classe fait le pont entre mon modèle <code>User</code> 
+    et l'interface <code>UserDetails</code> attendue par Spring Security.</p>
+    
+    <p>C'est exactement le rôle de l'Adapter : convertir une interface en une autre.</p>
+</div>
+
+<p><span class="concept-tag orange">Adapter Pattern</span> <span class="concept-tag blue">Spring Security</span></p>
+
+<div class="page-break"></div>
+
+<!-- ======================= RÉCAPITULATIF ======================= -->
+<h2>Récapitulatif</h2>
+
+<div class="speech">
+    <p>Pour résumer, voici tous les concepts du cours que j'ai utilisés dans ce projet :</p>
+</div>
+
+<table>
+    <tr>
+        <th>Concept</th>
+        <th>Où dans le projet</th>
+    </tr>
+    <tr>
+        <td><strong>Injection de Dépendances</strong></td>
+        <td>Constructeurs des Services et Controllers</td>
+    </tr>
+    <tr>
+        <td><strong>Inversion of Control</strong></td>
+        <td>Spring gère tout le cycle de vie des objets</td>
+    </tr>
+    <tr>
+        <td><strong>Singleton</strong></td>
+        <td>@Service, @Repository, @Controller (1 instance chacun)</td>
+    </tr>
+    <tr>
+        <td><strong>Factory</strong></td>
+        <td>Méthodes @Bean dans SecurityConfig</td>
+    </tr>
+    <tr>
+        <td><strong>Adapter</strong></td>
+        <td>CustomUserDetailsService (User → UserDetails)</td>
+    </tr>
+    <tr>
+        <td><strong>Proxy</strong></td>
+        <td>Interfaces Repository (implémentation générée)</td>
+    </tr>
+    <tr>
+        <td><strong>DTO</strong></td>
+        <td>QuizRequest, CommentRequest, etc.</td>
+    </tr>
+    <tr>
+        <td><strong>JPA / Hibernate</strong></td>
+        <td>Entités avec @Entity, @ManyToOne, @OneToMany</td>
+    </tr>
+    <tr>
+        <td><strong>Spring MVC</strong></td>
+        <td>@RestController, @GetMapping, @PostMapping...</td>
+    </tr>
+</table>
+
+<div class="speech" style="margin-top: 30px; background: linear-gradient(135deg, #c6f6d5 0%, #9ae6b4 100%); border-color: #38a169;">
+    <p><strong>Conclusion :</strong></p>
+    <p>Ce projet m'a permis de mettre en pratique les concepts vus en cours dans un cas concret. 
+    L'architecture en couches de Spring Boot facilite l'application des design patterns 
+    et rend le code modulaire, testable et maintenable.</p>
+    
+    <p>Merci pour votre attention. Je suis prêt à répondre à vos questions.</p>
+</div>
+
+</body>
+</html>

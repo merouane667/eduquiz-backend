@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/eduquiz?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC
+    username: eduquiz_user
+    password: eduquiz_pass
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: true
+  jackson:
+    serialization:
+      fail-on-empty-beans: false
+
+server:
+  port: 8080
+
+eduquiz:
+  jwt:
+    secret: 1de8b23b01a2aa00b12eadac251fb37019530f43f5dd8db0a8c6375b33582056
+    expiration-ms: 86400000

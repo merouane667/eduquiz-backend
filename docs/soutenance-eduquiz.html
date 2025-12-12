@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduQuiz - Soutenance Projet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: #fff;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 15px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 1.2em;
+            margin-bottom: 40px;
+        }
+        h2 {
+            color: #2980b9;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 4px solid #3498db;
+        }
+        h3 {
+            color: #34495e;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        p {
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+        .intro-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .intro-box p {
+            color: white;
+            font-size: 1.05em;
+        }
+        .concept-card {
+            background: #f8f9fa;
+            border-left: 4px solid #3498db;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .concept-card h3 {
+            color: #2980b9;
+            margin-top: 0;
+        }
+        .code-example {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9em;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        .highlight {
+            background: #fef3c7;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background: #3498db;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        .architecture {
+            background: #1a202c;
+            color: #a0aec0;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: monospace;
+            white-space: pre;
+            font-size: 0.85em;
+            line-height: 1.4;
+        }
+        .tag {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            margin: 2px;
+        }
+        .tag.green { background: #27ae60; }
+        .tag.blue { background: #3498db; }
+        .tag.purple { background: #9b59b6; }
+        .tag.orange { background: #e67e22; }
+        ul {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .page-break {
+            page-break-after: always;
+        }
+        @media print {
+            body {
+                padding: 20px;
+            }
+            .page-break {
+                page-break-after: always;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🎓 EduQuiz</h1>
+    <p class="subtitle">Plateforme de Quiz Éducatifs - Backend Spring Boot</p>
+
+    <!-- ==================== INTRODUCTION ==================== -->
+    <h2>📢 Introduction (Soutenance)</h2>
+    
+    <div class="intro-box">
+        <p><strong>Texte à dire :</strong></p>
+        <p>
+            "Bonjour, je vais vous présenter <strong>EduQuiz</strong>, une application web de quiz éducatifs. 
+            Le backend est développé en <strong>Spring Boot 3</strong> avec une architecture REST.
+        </p>
+        <p style="margin-top: 15px;">
+            L'application permet aux utilisateurs de passer des quiz par catégorie et difficulté, 
+            de sauvegarder leurs scores, et aux administrateurs de gérer le contenu.
+            J'utilise <strong>MySQL</strong> comme base de données et <strong>JWT</strong> pour l'authentification.
+        </p>
+        <p style="margin-top: 15px;">
+            Ce projet m'a permis d'appliquer les concepts vus en cours : 
+            <strong>injection de dépendances</strong>, <strong>design patterns</strong>, 
+            et l'architecture en couches <strong>Model-Repository-Service-Controller</strong>."
+        </p>
+    </div>
+
+    <!-- ==================== ARCHITECTURE ==================== -->
+    <h2>🏗️ Architecture du Projet</h2>
+    
+    <div class="architecture">
+┌─────────────────────────────────────────────────────────┐
+│                    CLIENT (Frontend)                    │
+└─────────────────────────────────────────────────────────┘
+                          │ HTTP
+                          ▼
+┌─────────────────────────────────────────────────────────┐
+│  CONTROLLER        @RestController                      │
+│  - Endpoints REST (/api/quizzes, /api/auth...)          │
+└─────────────────────────────────────────────────────────┘
+                          │
+                          ▼
+┌─────────────────────────────────────────────────────────┐
+│  SERVICE           @Service                             │
+│  - Logique métier                                       │
+└─────────────────────────────────────────────────────────┘
+                          │
+                          ▼
+┌─────────────────────────────────────────────────────────┐
+│  REPOSITORY        @Repository + JpaRepository          │
+│  - Accès données (méthodes auto-générées)               │
+└─────────────────────────────────────────────────────────┘
+                          │
+                          ▼
+┌─────────────────────────────────────────────────────────┐
+│  MODEL             @Entity                              │
+│  - Entités JPA mappées aux tables SQL                   │
+└─────────────────────────────────────────────────────────┘
+                          │
+                          ▼
+┌─────────────────────────────────────────────────────────┐
+│                    MySQL Database                       │
+└─────────────────────────────────────────────────────────┘</div>
+
+    <div class="page-break"></div>
+
+    <!-- ==================== CONCEPTS ==================== -->
+    <h2>📚 Concepts Utilisés</h2>
+
+    <!-- IoC / DI -->
+    <div class="concept-card">
+        <h3>1. Injection de Dépendances (DI) & Inversion of Control (IoC)</h3>
+        <p>Spring gère la création des objets. Je ne fais jamais <code>new QuizService()</code>.</p>
+        <p><strong>Exemple dans QuizController :</strong></p>
+        <div class="code-example">
+@RestController
+public class QuizController {
+    private final QuizService service;  // Dépendance
+
+    public QuizController(QuizService service) {  // Injection par constructeur
+        this.service = service;
+    }
+}</div>
+        <p>→ Spring détecte les classes annotées et injecte automatiquement les dépendances.</p>
+    </div>
+
+    <!-- JPA / Hibernate -->
+    <div class="concept-card">
+        <h3>2. JDBC vs JPA vs Hibernate</h3>
+        <table>
+            <tr>
+                <th>Technologie</th>
+                <th>Rôle</th>
+                <th>Dans mon projet</th>
+            </tr>
+            <tr>
+                <td>JDBC</td>
+                <td>API bas niveau SQL</td>
+                <td>Caché par Hibernate</td>
+            </tr>
+            <tr>
+                <td>JPA</td>
+                <td>Standard/Spécification</td>
+                <td>@Entity, @Table, @Column</td>
+            </tr>
+            <tr>
+                <td>Hibernate</td>
+                <td>Implémentation ORM</td>
+                <td>Configuré dans application.yml</td>
+            </tr>
+            <tr>
+                <td>Spring Data JPA</td>
+                <td>Abstraction simplifiée</td>
+                <td>JpaRepository</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Repository -->
+    <div class="concept-card">
+        <h3>3. Repository - Méthodes Auto-Générées</h3>
+        <p><strong>Pourquoi pas d'implémentation ?</strong> Spring analyse le nom de la méthode et génère le SQL.</p>
+        <div class="code-example">
+public interface QuizRepository extends JpaRepository&lt;Quiz, Long&gt; {
+    List&lt;Quiz&gt; findByCategoryId(Long categoryId);
+    // → SELECT * FROM quizzes WHERE category_id = ?
+    
+    List&lt;Quiz&gt; findByDifficulty(Difficulty difficulty);
+    // → SELECT * FROM quizzes WHERE difficulty = ?
+}</div>
+        <p>→ Les méthodes <code>save()</code>, <code>findAll()</code>, <code>deleteById()</code> sont héritées de JpaRepository.</p>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- ==================== DESIGN PATTERNS ==================== -->
+    <h2>🎨 Design Patterns</h2>
+
+    <div class="concept-card">
+        <h3>Singleton</h3>
+        <p>Toutes les classes annotées Spring sont des <strong>singletons</strong> par défaut.</p>
+        <div class="code-example">
+@Service  // Une seule instance dans toute l'application
+public class QuizService { ... }
+
+@Repository
+public interface QuizRepository { ... }</div>
+    </div>
+
+    <div class="concept-card">
+        <h3>Factory Method</h3>
+        <p>Les méthodes <code>@Bean</code> créent des objets (Factory).</p>
+        <div class="code-example">
+@Configuration
+public class SecurityConfig {
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();  // Factory method
+    }
+
+    @Bean
+    public JwtAuthenticationFilter jwtAuthenticationFilter(...) {
+        return new JwtAuthenticationFilter(jwtUtil, userDetailsService);
+    }
+}</div>
+    </div>
+
+    <div class="concept-card">
+        <h3>Adapter</h3>
+        <p>Adapte mon modèle User vers l'interface UserDetails de Spring Security.</p>
+        <div class="code-example">
+@Service
+public class CustomUserDetailsService implements UserDetailsService {
+    @Override
+    public UserDetails loadUserByUsername(String username) {
+        User user = userRepository.findByEmail(username)...;
+        // Adapte User → UserDetails
+        return org.springframework.security.core.userdetails.User.builder()
+                .username(user.getEmail())
+                .password(user.getPassword())
+                .authorities(...)
+                .build();
+    }
+}</div>
+    </div>
+
+    <div class="concept-card">
+        <h3>Proxy</h3>
+        <p>Spring Data JPA crée des <strong>proxies dynamiques</strong> pour les interfaces Repository.</p>
+        <p>→ L'implémentation est générée au runtime, pas besoin de l'écrire.</p>
+    </div>
+
+    <div class="concept-card">
+        <h3>DTO (Data Transfer Object)</h3>
+        <p>Sépare la représentation externe de la structure interne.</p>
+        <div class="code-example">
+// DTO - ce que le client envoie
+public class QuizRequest {
+    private String title;
+    private Long categoryId;
+}
+
+// Entity - structure base de données
+@Entity
+public class Quiz {
+    private Long id;
+    private Category category;  // Relation complète
+    private List&lt;Question&gt; questions;
+}</div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- ==================== SPRING MVC ==================== -->
+    <h2>🌐 Spring MVC (REST API)</h2>
+
+    <table>
+        <tr>
+            <th>Annotation</th>
+            <th>Rôle</th>
+            <th>Exemple</th>
+        </tr>
+        <tr>
+            <td><code>@RestController</code></td>
+            <td>Contrôleur REST</td>
+            <td>QuizController</td>
+        </tr>
+        <tr>
+            <td><code>@GetMapping</code></td>
+            <td>HTTP GET</td>
+            <td>Récupérer quiz</td>
+        </tr>
+        <tr>
+            <td><code>@PostMapping</code></td>
+            <td>HTTP POST</td>
+            <td>Créer quiz</td>
+        </tr>
+        <tr>
+            <td><code>@PutMapping</code></td>
+            <td>HTTP PUT</td>
+            <td>Modifier quiz</td>
+        </tr>
+        <tr>
+            <td><code>@DeleteMapping</code></td>
+            <td>HTTP DELETE</td>
+            <td>Supprimer quiz</td>
+        </tr>
+        <tr>
+            <td><code>@PathVariable</code></td>
+            <td>Variable URL</td>
+            <td>/api/quizzes/{id}</td>
+        </tr>
+        <tr>
+            <td><code>@RequestBody</code></td>
+            <td>JSON → Objet</td>
+            <td>QuizRequest</td>
+        </tr>
+    </table>
+
+    <!-- ==================== RECAP ==================== -->
+    <h2>✅ Récapitulatif</h2>
+
+    <table>
+        <tr>
+            <th>Concept du Cours</th>
+            <th>Où dans le projet</th>
+        </tr>
+        <tr>
+            <td>IoC / Injection de dépendances</td>
+            <td>Constructeurs des Services et Controllers</td>
+        </tr>
+        <tr>
+            <td>Singleton</td>
+            <td>@Service, @Repository, @Controller</td>
+        </tr>
+        <tr>
+            <td>Factory</td>
+            <td>Méthodes @Bean dans SecurityConfig</td>
+        </tr>
+        <tr>
+            <td>Adapter</td>
+            <td>CustomUserDetailsService</td>
+        </tr>
+        <tr>
+            <td>Proxy</td>
+            <td>Interfaces Repository (Spring Data JPA)</td>
+        </tr>
+        <tr>
+            <td>JPA / Hibernate</td>
+            <td>@Entity, @ManyToOne, @OneToMany</td>
+        </tr>
+        <tr>
+            <td>Spring MVC</td>
+            <td>@RestController, @GetMapping, etc.</td>
+        </tr>
+        <tr>
+            <td>DTO</td>
+            <td>Package dto/ (QuizRequest, etc.)</td>
+        </tr>
+    </table>
+
+    <br><br>
+    <p style="text-align: center; color: #7f8c8d; font-size: 0.9em;">
+        <strong>Technologies :</strong> 
+        <span class="tag blue">Spring Boot 3</span>
+        <span class="tag green">MySQL</span>
+        <span class="tag purple">JPA/Hibernate</span>
+        <span class="tag orange">JWT</span>
+        <span class="tag">Spring Security</span>
+    </p>
+
+</body>
+</html>
